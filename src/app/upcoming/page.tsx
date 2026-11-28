@@ -209,6 +209,7 @@ export default async function UpcomingPage({
                   loading="lazy"
                   style={{
                     aspectRatio: getAspectRatioValue(item.imageAspect),
+                    objectFit: item.imageFit ?? "cover",
                     ...getCropStyle((item as { imageCrop?: { zoom?: number; x?: number; y?: number } }).imageCrop),
                   }}
                 />
