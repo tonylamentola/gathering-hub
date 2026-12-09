@@ -53,6 +53,7 @@ export type LifeAtHubPhoto = {
 };
 
 export type UpcomingItem = {
+  ticketLabel?: string;
   imageFit?: "cover" | "contain";
   location?: string;
   ticketUrl?: string;

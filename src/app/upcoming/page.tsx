@@ -225,7 +225,7 @@ export default async function UpcomingPage({
                 )}
                 <div className="upcoming-copy" style={{ whiteSpace: "pre-line" }}>{item.description}</div>
                 {item.location && <p style={{ marginTop: 16, fontSize: 13, color: "#64748b" }}>{item.location}</p>}
-                {item.ticketUrl && <a href={item.ticketUrl} target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", marginTop: 16, padding: "12px 20px", background: "#243175", color: "white", borderRadius: 8, fontWeight: 700 }}>Get Tickets →</a>}
+                {item.ticketUrl && <a href={item.ticketUrl} target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", marginTop: 16, padding: "12px 20px", background: "#243175", color: "white", borderRadius: 8, fontWeight: 700 }}>{item.ticketLabel || "Get Tickets"} →</a>}
               </div>
             </div>
           ))}
