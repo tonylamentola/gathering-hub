@@ -1,3 +1,4 @@
+import { WeeklyLunch } from "@/components/HubPhotos";
 import Nav from "@/components/Nav";
 import QuoteForm from "@/components/QuoteForm";
 import { getSiteContent } from "@/lib/content";
@@ -90,9 +91,7 @@ const images = {
   hero: "/images/hero-main.jpg",
   aboutRibbon: "/images/about-ribbon.jpg",
   upcomingMain: "/images/upcoming-main.jpg",
-  venuetoaster: "/images/venuetoaster.jpg",
   outside: "/images/outside.jpg",
-  kitchen: "/images/kitchen.jpg",
   venueInterior: "/images/venue-interior.jpg",
 };
 
@@ -104,21 +103,9 @@ const homepagePhotos = [
     className: "photo-item large",
   },
   {
-    id: "home-photo-2",
-    imageUrl: images.venuetoaster,
-    alt: "Exterior sign and storefront view at The Gathering Hub",
-    className: "photo-item",
-  },
-  {
     id: "home-photo-3",
     imageUrl: images.outside,
     alt: "Outside view of The Gathering Hub in downtown Ithaca",
-    className: "photo-item",
-  },
-  {
-    id: "home-photo-4",
-    imageUrl: images.kitchen,
-    alt: "Kitchen and prep area at The Gathering Hub",
     className: "photo-item",
   },
   {
@@ -129,29 +116,24 @@ const homepagePhotos = [
   },
 ];
 
-const fallbackUpcomingStrip = [
-  { id: "fallback-upcoming-1", title: "Upcoming at the Hub", description: "Watch for bingo, featured nights, and community happenings at The Gathering Hub.", imageUrl: images.upcomingMain, imageAspect: "portrait" as const, date: "" },
-  { id: "fallback-upcoming-2", title: "Plan Your Next Visit", description: "Check the latest public happenings and special nights at the Hub.", imageUrl: images.venueInterior, imageAspect: "landscape" as const, date: "" },
-  { id: "fallback-upcoming-3", title: "Featured Nights", description: "See what’s coming up next and what guests are talking about.", imageUrl: images.upcomingMain, imageAspect: "portrait" as const, date: "" },
-];
 
 const venueFacts = [
-  { label: "Capacity", value: "Comfortable seating for up to 100" },
+  { label: "Capacity", value: "Seating for up to 85 · Maximum capacity 100" },
   { label: "Hours", value: "Available daily, 7 AM to 11 PM" },
-  { label: "Included", value: "Setup, cleanup, linens & service ware" },
-  { label: "Pricing", value: "Private events from $75/hr" },
+  { label: "Included", value: "Setup, cleanup, black or white linens & disposable service ware" },
+  { label: "Pricing", value: "Private events: $100 first hour" },
 ];
 
 const pricingAnchors = [
   {
     title: "Non-Profit Groups",
-    price: "$50/hr",
-    description: "Community and non-profit business groups can reserve the space by the hour, or book the full day for $350.",
+    price: "$75 first hour",
+    description: "First hour: $75. Hours 2–5: $50 per hour. Full-day rental: $350.",
   },
   {
     title: "Private & Business Events",
-    price: "$75/hr",
-    description: "Private individual events and business groups can reserve by the hour, or book the full day for $525.",
+    price: "$100 first hour",
+    description: "First hour: $100. Hours 2–5: $75 per hour. Full-day rental: $525.",
   },
   {
     title: "After Reserved Time",
@@ -167,11 +149,11 @@ const faqs = [
   },
   {
     question: "What is included with a rental?",
-    answer: "Room setup, cleanup, trash removal, tables, chairs, black linen tablecloths, service ware, Wi-Fi, video display, and a superior sound system are included.",
+    answer: "Room setup, cleanup, trash removal, tables, chairs, black or white linen tablecloths, disposable service ware, Wi-Fi, video display, and a superior sound system are included.",
   },
   {
     question: "How many guests can The Gathering Hub seat?",
-    answer: "The space can comfortably seat up to 100 guests.",
+    answer: "We can seat up to 85 guests. Our maximum capacity is 100.",
   },
   {
     question: "What are the rental hours?",
@@ -225,12 +207,10 @@ function publicAmenity(am: AmenityItem): AmenityItem {
   return am;
 }
 
-function sortUpcomingItems<T extends { date?: string }>(items: T[]) {
-  return [...items].sort((a, b) => {
-    const aTime = a.date ? new Date(`${a.date}T00:00:00`).getTime() : Number.NEGATIVE_INFINITY;
-    const bTime = b.date ? new Date(`${b.date}T00:00:00`).getTime() : Number.NEGATIVE_INFINITY;
-    return bTime - aTime;
-  });
+function sortUpcomingItems<T extends { id?: string; date?: string }>(items: T[]) {
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Detroit", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+  return items.filter(item => item.id !== "upcoming-cookie-thanksgiving" && (!item.date || item.date >= today))
+    .sort((a, b) => (a.date || "9999").localeCompare(b.date || "9999"));
 }
 
 export default async function HomePage({
@@ -260,7 +240,7 @@ export default async function HomePage({
         imageAspect: item.imageAspect || "portrait",
         date: item.date || "",
       }))
-    : fallbackUpcomingStrip;
+    : [];
 
   function formatShortDate(date?: string) {
     if (!date) return "Date TBA";
@@ -316,7 +296,7 @@ export default async function HomePage({
         <div className="hero-content">
           <div className="hero-badge">✨ Downtown Ithaca&rsquo;s Private Event Venue</div>
           <h1>Your People Deserve a <em>Beautiful Space</em></h1>
-          <p>Private venue rental with in-house food, desserts, custom cakes and cookies, setup, cleanup, and comfortable seating for up to 100 guests in downtown Ithaca.</p>
+          <p>Private venue rental with in-house food, desserts, custom cakes and cookies, setup, cleanup, and comfortable seating for up to 85 guests in downtown Ithaca.</p>
           <div className="hero-ctas">
             <a href="#contact" className="btn-primary">📅 Check Availability</a>
             <a href="#photos" className="btn-secondary">See the Space →</a>
@@ -344,6 +324,7 @@ export default async function HomePage({
         <div className="stat"><div className="num">Food</div><div className="lbl">Handled In-House</div></div>
       </div>
 
+      <WeeklyLunch />
       {/* UPCOMING STRIP IMAGE */}
       <section className={`kitchen-strip ${reviewMode ? "review-section" : ""}`}>
         {reviewMode && <div className="review-badge">Upcoming Strip</div>}
@@ -353,6 +334,7 @@ export default async function HomePage({
             <h2 className="section-title" style={{ color: "var(--navy-dark)" }}>What&rsquo;s Happening at The Hub</h2>
             <p className="section-sub">Join us for public happenings, or book your own celebration. Popular dates can fill quickly.</p>
           </div>
+          {upcomingStrip.length === 0 && <p className="section-sub" style={{ textAlign: "center" }}>More events coming soon — check back for our next gathering!</p>}
           <div className="kitchen-scroll">
             {upcomingStrip.map((item) => (
               <a key={item.id} href="/upcoming" className="kitchen-photo">
@@ -466,7 +448,7 @@ export default async function HomePage({
         <div className="container">
           <div className="section-label">What&rsquo;s Included</div>
           <h2 className="section-title">The Whole Space Is Yours</h2>
-          <p className="section-sub">Every booking includes setup, cleanup, trash removal, tables, chairs, black linen tablecloths, service ware, Wi-Fi, video display, and sound. Food is prepared in-house through Heather&rsquo;s licensed kitchen, with Trevor helping on setup, cleanup, and bar service.</p>
+          <p className="section-sub">Every booking includes setup, cleanup, trash removal, tables, chairs, black or white linen tablecloths, disposable service ware, Wi-Fi, video display, and sound. Food is prepared in-house through Heather&rsquo;s licensed kitchen, with Trevor helping on setup, cleanup, and bar service.</p>
           <div className="amenities-grid">
             {publicAmenities.map((am) => (
               <div key={am.id} className="amenity-card">

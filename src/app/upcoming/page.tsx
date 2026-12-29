@@ -1,20 +1,7 @@
 import Nav from "@/components/Nav";
-import { getSiteContent, type UpcomingItem } from "@/lib/content";
+import { getSiteContent } from "@/lib/content";
 import type { Metadata } from "next";
 
-const fallbackUpcoming: UpcomingItem[] = [
-  {
-    id: "fallback-upcoming-1",
-    title: "Bingo Night",
-    date: "",
-    time: "",
-    price: "",
-    details: "",
-    description: "Watch this space for upcoming bingo nights, community fun, and public happenings at The Gathering Hub.",
-    imageUrl: "",
-    imageAspect: "portrait" as const,
-  },
-];
 
 const fallbackLifePhotos = [
   { id: "fallback-life-1", imageUrl: "/uploads/1775365063798-xp8ohwtk3b.jpeg", imageAspect: "landscape" as const, caption: "Our event venue ready for a memorable gathering." },
@@ -58,12 +45,11 @@ function sortUpcomingItems<T extends { date?: string }>(items: T[]) {
   });
 }
 
-function getEventStatus(date?: string) {
+function getEventStatus(date?: string, id?: string) {
+  if (id === "upcoming-cookie-thanksgiving") return "Past Event";
   if (!date) return "Date To Be Announced";
-  const today = new Date();
-  const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime();
-  const eventTime = new Date(`${date}T00:00:00`).getTime();
-  return eventTime >= todayStart ? "Coming Up" : "Past Event";
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Detroit", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+  return date >= today ? "Coming Up" : "Past Event";
 }
 
 function formatEventDate(date?: string) {
@@ -83,7 +69,7 @@ export default async function UpcomingPage({
 }) {
   const params = (await searchParams) || {};
   const content = await getSiteContent(params.preview === "draft" ? "draft" : "published");
-  const upcomingItems = content.upcomingItems?.length ? sortUpcomingItems(content.upcomingItems) : fallbackUpcoming;
+  const upcomingItems = content.upcomingItems?.length ? sortUpcomingItems(content.upcomingItems) : [];
   const lifePhotos = (content.lifeAtHubPhotos?.length ? content.lifeAtHubPhotos : fallbackLifePhotos).map((photo) => ({
     ...photo,
     eyebrow: "Life at the Hub",
@@ -198,6 +184,7 @@ export default async function UpcomingPage({
       <section className="upcoming-section">
         <h2 className="section-title">What’s Happening at the Hub</h2>
         <p className="section-sub">This is the easy place for guests to spot bingo, karaoke, special nights, flyers, and public happenings.</p>
+        {!upcomingItems.some(item => getEventStatus(item.date, item.id) !== "Past Event") && <p className="section-sub">More events coming soon — check back for our next gathering!</p>}
         <div className="upcoming-grid">
           {upcomingItems.map((item) => (
             <div key={item.id} className="upcoming-card">
@@ -215,7 +202,7 @@ export default async function UpcomingPage({
                 />
               )}
               <div className="upcoming-body">
-                <div className={`eyebrow ${getEventStatus(item.date) === "Past Event" ? "past" : ""}`}>{getEventStatus(item.date)}</div>
+                <div className={`eyebrow ${getEventStatus(item.date, item.id) === "Past Event" ? "past" : ""}`}>{getEventStatus(item.date, item.id)}</div>
                 <div className="upcoming-title">{item.title}</div>
                 {item.date && <div className="upcoming-date">{formatEventDate(item.date)}</div>}
                 {(item.time || item.price) && (

@@ -12,7 +12,7 @@ const eventPages = {
     title: "A Warm, Easy Space for Baby Showers",
     description:
       "Host a baby shower with room for gifts, photos, homemade food, and custom desserts in a fully private downtown Ithaca venue.",
-    price: "$75/hr or $525/day",
+    price: "$100 first hour · $75/hr for hours 2–5 · $525/day",
     bestFor: [
       {
         title: "Gift tables and dessert displays",
@@ -34,7 +34,7 @@ const eventPages = {
     title: "Celebrate the Graduate Without Hosting at Home",
     description:
       "Give family and friends a comfortable private space with homemade food, custom cookies, photos, and a relaxed open-house style graduation celebration.",
-    price: "$75/hr or $525/day",
+    price: "$100 first hour · $75/hr for hours 2–5 · $525/day",
     bestFor: [
       {
         title: "Open-house flow",
@@ -56,7 +56,7 @@ const eventPages = {
     title: "A Private Birthday Party Space That Feels Special",
     description:
       "From milestone birthdays to casual family celebrations, The Gathering Hub gives you a private space with homemade food and custom cake or cookie options.",
-    price: "$75/hr or $525/day",
+    price: "$100 first hour · $75/hr for hours 2–5 · $525/day",
     bestFor: [
       {
         title: "Milestone birthdays",
@@ -78,7 +78,7 @@ const eventPages = {
     title: "A Thoughtful Place to Gather With Family",
     description:
       "A calm, private setting for sharing a homemade meal, honoring memories, and spending time together without worrying about setup, cooking, or cleanup.",
-    price: "$75/hr or $525/day",
+    price: "$100 first hour · $75/hr for hours 2–5 · $525/day",
     bestFor: [
       {
         title: "Family meals",
@@ -100,7 +100,7 @@ const eventPages = {
     title: "A Better Room for Work Gatherings",
     description:
       "Use The Gathering Hub for team meals, customer appreciation nights, small meetings, workshops, and local business celebrations with food handled in-house.",
-    price: "$75/hr or $525/day",
+    price: "$100 first hour · $75/hr for hours 2–5 · $525/day",
     bestFor: [
       {
         title: "Team lunches",
@@ -122,7 +122,7 @@ const eventPages = {
     title: "Make the Whole Space Yours",
     description:
       "For reunions, game nights, bridal showers, dinners, and community gatherings, the space and in-house food adapt to the event you want to host.",
-    price: "$75/hr or $525/day",
+    price: "$100 first hour · $75/hr for hours 2–5 · $525/day",
     bestFor: [
       {
         title: "Reunions and game nights",

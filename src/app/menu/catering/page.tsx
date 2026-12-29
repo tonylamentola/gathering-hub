@@ -1,4 +1,5 @@
 "use client";
+import { WeeklyLunch, FoodPhotos } from "@/components/HubPhotos";
 import Nav from "@/components/Nav";
 import { useEffect, useState } from "react";
 
@@ -84,7 +85,7 @@ export default function CateringMenuPage() {
         .tabs-wrapper {
           background: var(--brand-blue);
           position: sticky;
-          top: 0;
+          top: 72px;
           z-index: 100;
           border-top: 1px solid #3D4A9A;
         }
@@ -236,7 +237,7 @@ export default function CateringMenuPage() {
           color: var(--body-text);
           line-height: 1.3;
         }
-        .item-desc {
+        .item-desc { white-space: pre-line;
           margin-top: 0.3rem;
           font-size: 0.9rem;
           color: var(--muted);
@@ -327,6 +328,8 @@ export default function CateringMenuPage() {
         <div className="header-rule"></div>
       </div>
 
+      <WeeklyLunch />
+      <div className="menu-context"><h1>Event Catering Menu</h1><p>The prices and group minimums below apply to event catering.</p></div>
       {/* Tabs */}
       <div className="tabs-wrapper">
         <div className="tabs">
@@ -334,7 +337,10 @@ export default function CateringMenuPage() {
             <button
               key={tab.id}
               className={`tab-btn${activeTab === tab.id ? " active" : ""}`}
-              onClick={() => setActiveTab(tab.id)}
+              onClick={() => {
+                setActiveTab(tab.id);
+                requestAnimationFrame(() => document.getElementById("selected-menu")?.scrollIntoView({ behavior: "smooth", block: "start" }));
+              }}
             >
               {tab.label}
             </button>
@@ -342,29 +348,7 @@ export default function CateringMenuPage() {
         </div>
       </div>
 
-      {foodHighlights.length > 0 && (
-        <section className="food-highlights">
-          <div className="food-highlights-inner">
-            <h2>Food Highlights</h2>
-            <p className="intro">A few favorites and photos from The Gathering Hub kitchen, added from the customer portal.</p>
-            <div className="food-highlight-grid">
-              {foodHighlights.map((item) => (
-                <article key={item.id} className="food-highlight-card">
-                  {item.imageUrl && <img src={item.imageUrl} alt={item.name} />}
-                  <div className="food-highlight-copy">
-                    <h3>{item.name}</h3>
-                    <p>{item.description}</p>
-                    {(item.price || item.availability) && (
-                      <div className="food-highlight-meta">{[item.price, item.availability].filter(Boolean).join(" · ")}</div>
-                    )}
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
+      <div id="selected-menu" style={{ scrollMarginTop: "140px" }}>
       {/* ── BREAKFAST ── */}
       {activeTab === "breakfast" && (
         <div className="menu-body">
@@ -373,12 +357,13 @@ export default function CateringMenuPage() {
             <span className="ornament">— ✦ —</span>
             <p className="sub">Priced per person · served buffet style<br />Coffee, hot tea &amp; water always included</p>
           </div>
+          <FoodPhotos ids={[6,5,8]} />
           <div className="menu-group">
             {[
               { name: "Great Start", price: "$8", desc: "Assorted muffins, fresh fruit and assorted breakfast bars with two juice options." },
-              { name: "Grab & Go", price: "$9", desc: "Assorted breakfast sandwiches and burritos — English muffin, biscuit or bagel with egg, cheese and sausage or bacon. Burritos with egg, cheese, sausage, onion and green pepper in a flour tortilla. Includes fresh whole fruit and two juice options." },
-              { name: "Breakfast Classic", price: "$12", desc: "Scrambled eggs (with or without vegetables), bacon, sausage, American fries, biscuits with two juice options." },
-              { name: "Big Breakfast", price: "$15", desc: "Choice of biscuits with sausage gravy or French toast bake, scrambled eggs, bacon, sausage, American fries, fresh fruit and two juice options. Min. 25 people." },
+              { name: "Grab & Go", price: "$10", desc: "Assorted breakfast sandwiches and burritos — English muffin, biscuit or bagel with egg, cheese and sausage or bacon. Burritos with egg, cheese, sausage, onion and green pepper in a flour tortilla. Includes fresh whole fruit and two juice options." },
+              { name: "Breakfast Classic", price: "$14", desc: "Scrambled eggs (with or without vegetables), bacon, sausage, American fries, biscuits with two juice options." },
+              { name: "Big Breakfast", price: "$17", desc: "Choice of biscuits with sausage gravy or French toast bake, scrambled eggs, choice of sausage or bacon, American fries, fresh fruit and two juice options. Min. 25 people." },
             ].map((item, i) => (
               <div key={i} className="menu-item">
                 <div>
@@ -402,8 +387,9 @@ export default function CateringMenuPage() {
           <div className="section-intro">
             <h2>Appetizers</h2>
             <span className="ornament">— ✦ —</span>
-            <p className="sub">Priced per person · served buffet style</p>
+            <p className="sub">Priced per person · served buffet style<br />Minimum 20 people</p>
           </div>
+          <FoodPhotos ids={[15,23,19]} />
           <div className="menu-group">
             <div className="group-title">Savory &amp; Shareable</div>
             {[
@@ -451,16 +437,17 @@ export default function CateringMenuPage() {
             <span className="ornament">— ✦ —</span>
             <p className="sub">Priced per person · served buffet style<br />Coffee, hot tea &amp; water always included</p>
           </div>
+          <FoodPhotos ids={[17,9,26]} />
           <div className="menu-group">
             {[
-              { name: "Baked Potato Bar", price: "$13", desc: "Large baked russet potatoes with chili, cheese, sour cream, steamed broccoli, butter, bacon pieces and dessert." },
+              { name: "Baked Potato Bar", price: "$14", desc: "Large baked russet potatoes with chili, cheese, sour cream, steamed broccoli, butter, bacon pieces and dessert." },
               { name: "Quick Lunch", price: "$14", desc: "Assorted sandwiches (ham, turkey or chicken salad) with chips and dessert. Choice of 6\" hoagie bun or large croissant; condiments on the side." },
               { name: "Just Salad", price: "$14", desc: "Choice of salad, dinner roll and dessert." },
               { name: "Soup & Sandwich", price: "$15", desc: "Assorted sandwiches with choice of 3\" hoagie bun or croissant, choice of soup and dessert; condiments on the side." },
               { name: "Pasta Favs", price: "$16", desc: "Choice of Chicken Alfredo, Mostaccioli (Sausage or Beef), Chicken Carbonara, or Lasagna with garlic bread sticks. Caesar salad and dessert." },
-              { name: "Mexican Favs", price: "$17", desc: "Choice of tacos (flour tortillas) or enchiladas (beef or chicken), nacho chips, refried beans, Spanish rice, cheese, lettuce, tomato, sour cream and salsa. Dessert included." },
-              { name: "Build Your Own — 1 Meat", price: "$17", desc: "Choice of one meat entrée, two sides, dinner roll and dessert." },
-              { name: "Build Your Own — 2 Meats", price: "$20", desc: "Choice of two meat entrées, three sides, dinner roll and dessert. Min. 25 people." },
+              { name: "Mexican Favs", price: "$17", desc: "Choice of tacos (flour tortillas) or enchiladas (beef or chicken), nacho chips, refried beans, Spanish rice, cheese, lettuce, tomato, sour cream and salsa. Dessert included.\nBoth chicken and beef $19." },
+              { name: "Build Your Own — 1 Meat", price: "$19", desc: "Choice of one meat entrée, two sides, dinner roll and dessert." },
+              { name: "Build Your Own — 2 Meats", price: "$23", desc: "Choice of two meat entrées, three sides, dinner roll and dessert. Min. 25 people." },
             ].map((item, i) => (
               <div key={i} className="menu-item">
                 <div>
@@ -472,7 +459,7 @@ export default function CateringMenuPage() {
             ))}
           </div>
           {[
-            { label: "Soup Options", text: "Loaded Baked Potato · Chicken Noodle · Vegetable Beef · Chicken Tortilla · Cheesy Broccoli & Ham · Chili · White Chicken Chili. Served with crackers, tortilla chips or cornbread." },
+            { label: "Soup Options", text: "Loaded Baked Potato · Chicken Noodle · Cheeseburger · Chicken Tortilla · Cheesy Broccoli & Ham · Chili · White Chicken Chili. Served with crackers, tortilla chips or cornbread." },
             { label: "Salad Options", text: "Chef (ham or turkey) · Beef or Chicken Taco · Spinach Chicken with Fruit · Chicken Caesar · Vegetable only. All salads include a variety of vegetables, croutons or tortilla chips, and choice of two dressings." },
             { label: "Meat Entrée Options", text: "Meatballs (beef gravy, mushroom or BBQ sauce) · Sliced Ham · Boneless Skinless Chicken Breast w/ Chicken Cheese Sauce · BBQ Pork · Vegetable Lasagna" },
             { label: "Side Options", text: "Mac & Cheese · Steamed Mixed Vegetables · Potato Salad · Corn · Baked Potatoes · Green Beans · Garlic Parmesan Redskin Potatoes · Baked Beans · Macaroni Salad (Tuna) · Italian Pasta Salad · Carrots" },
@@ -499,8 +486,9 @@ export default function CateringMenuPage() {
           <div className="section-intro">
             <h2>Desserts</h2>
             <span className="ornament">— ✦ —</span>
-            <p className="sub">Priced per person · served buffet style</p>
+            <p className="sub">Priced per person · served buffet style<br />Minimum 15 people</p>
           </div>
+          <FoodPhotos ids={[29,4,22]} />
           <div className="menu-group">
             <div className="group-title">By the Slice</div>
             {[
@@ -584,6 +572,7 @@ export default function CateringMenuPage() {
           <div className="drink-cat-title">Wines</div>
           <div className="drink-cat-sub">Per glass</div>
           <div className="drink-cat-price">$6</div>
+          <div className="drink-cat-sub">Other mixed drinks available</div>
           <hr className="drink-rule" />
           <div className="drink-cat-title">Pop &amp; Water</div>
           <br />
@@ -598,6 +587,34 @@ export default function CateringMenuPage() {
         </div>
       )}
 
+      </div>
+      <a className="menu-gallery-link" href="/gallery#food-gallery">Explore the full food gallery →</a>
+      <details className="food-gallery-group" style={{ maxWidth: "960px", margin: "0 auto", padding: "0 24px" }}><summary>More kitchen favorites</summary>
+      {foodHighlights.length > 0 && (
+        <section className="food-highlights">
+          <div className="food-highlights-inner">
+            <h2>Food Highlights</h2>
+            <p className="intro">More food and desserts from The Gathering Hub kitchen.</p>
+            <div className="food-highlight-grid">
+              {foodHighlights.filter(item => !/raspberry cheesecake/i.test(item.name)).map((item) => (
+                <article key={item.id} className="food-highlight-card">
+                  {item.imageUrl && <img src={item.imageUrl} alt={item.name} />}
+                  <div className="food-highlight-copy">
+                    <h3>{item.name}</h3>
+                    <p>{item.description}</p>
+                    {(item.price || item.availability) && (
+                      <div className="food-highlight-meta">{[item.price, item.availability].filter(Boolean).join(" · ")}</div>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+
+      </details>
       <footer className="catering-footer">
         The Gathering Hub · 121 S Pine River St, Ithaca, MI 48847 · (989) 400-2175
       </footer>

@@ -112,19 +112,10 @@
       "availability": ""
     },
     {
-      "id": "legacy-menu-4",
+      "id": "legacy-menu-5",
       "name": "Raspberry Cheesecake",
       "description": "A homemade dessert that feels special enough for celebrations and sweet finishes.",
       "imageUrl": "/uploads/1775364755624-17c88k7fp79.jpeg",
-      "imageAspect": "square",
-      "price": "",
-      "availability": ""
-    },
-    {
-      "id": "legacy-menu-5",
-      "name": "Dessert Assortment",
-      "description": "A sweet selection that works well for gatherings, parties, and coffee breaks.",
-      "imageUrl": "/uploads/1775364755625-6ydqx3vb01r.jpeg",
       "imageAspect": "square",
       "price": "",
       "availability": ""

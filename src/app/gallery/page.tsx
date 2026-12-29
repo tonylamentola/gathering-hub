@@ -1,3 +1,4 @@
+import { OwnerPhotoGallery, ownerPhotos } from "@/components/HubPhotos";
 import Nav from "@/components/Nav";
 import { getSiteContent } from "@/lib/content";
 import type { Metadata } from "next";
@@ -27,13 +28,6 @@ const fallbackGalleryPhotos: GalleryPhoto[] = [
     title: "Welcoming Interior",
     caption: "A warm, flexible space for showers, birthdays, graduations, dinners, and community gatherings.",
     imageUrl: "/images/venue-interior.jpg",
-    imageAspect: "landscape",
-  },
-  {
-    id: "fallback-gallery-3",
-    title: "Food And Desserts",
-    caption: "Homemade food and desserts prepared in-house through Heather's licensed kitchen.",
-    imageUrl: "/images/kitchen.jpg",
     imageAspect: "landscape",
   },
   {
@@ -125,7 +119,7 @@ function getGalleryCaption(photo: GalleryPhoto) {
 export default async function GalleryPage() {
   const content = await getSiteContent();
   const lifePhotos = (content.lifeAtHubPhotos?.length ? content.lifeAtHubPhotos : fallbackGalleryPhotos) as GalleryPhoto[];
-  const galleryPhotos: GalleryPhoto[] = lifePhotos;
+  const galleryPhotos: GalleryPhoto[] = [...ownerPhotos.filter(p => [16, 18, 19].includes(p.n)).map(p => ({ id: "owner-"+p.n, title: p.title, imageUrl: p.src, imageAspect: p.n === 16 ? "portrait" : "landscape" })), ...lifePhotos];
 
   return (
     <>
@@ -302,6 +296,7 @@ export default async function GalleryPage() {
         </div>
       </section>
 
+      <OwnerPhotoGallery />
       <section className="cta-section">
         <h2 className="section-title">Planning Food For An Event?</h2>
         <p className="section-sub">Breakfast, appetizers, lunch, dinner, desserts, and drinks are listed on the catering menu.</p>

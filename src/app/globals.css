@@ -292,7 +292,7 @@ section { padding: 90px 24px; }
 /* PHOTOS */
 .photos-section { background: white; }
 .photos-intro { margin-bottom: 48px; }
-.photos-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: auto auto; gap: 12px; }
+.photos-grid { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: auto auto; gap: 12px; }
 .photo-item { border-radius: 12px; overflow: hidden; background: var(--navy); position: relative; }
 .photo-item.large { grid-row: span 2; }
 .photo-item:hover .photo-image { transform: scale(1.03); }
@@ -425,3 +425,46 @@ footer a { color: var(--gold-light); text-decoration: none; }
   .hero { padding: 110px 16px 60px; }
   .hero-detail-grid { grid-template-columns: 1fr; }
 }
+
+/* Owner photography and recurring public lunch */
+.weekly-lunch { background:#faf8f4; padding:64px 24px; scroll-margin-top:90px; }
+.weekly-lunch-inner { max-width:1100px; margin:auto; display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); border:1px solid #e6dfd0; border-radius:18px; overflow:hidden; background:white; }
+.weekly-lunch-photo img { width:100%; height:100%; min-height:430px; max-height:560px; object-fit:cover; display:block; }
+.weekly-lunch-copy { padding:40px; }
+.lunch-eyebrow { color:#796223; font:700 11px/1.5 Inter,sans-serif; letter-spacing:.14em; margin:0 0 12px; }
+.weekly-lunch h2,.owner-gallery h2 { font-family:'Playfair Display',serif; color:#1a2459; font-size:clamp(28px,3vw,40px); margin:0 0 14px; }
+.lunch-hours { font-size:17px; font-weight:700; color:#243175; line-height:1.5; }
+.lunch-service { color:#5e6677; margin:8px 0 24px; }
+.lunch-days { display:grid; grid-template-columns:1fr 1fr; gap:20px; padding:24px 0; border-top:1px solid #e6dfd0; border-bottom:1px solid #e6dfd0; }
+.lunch-days h3 { font-size:19px; color:#243175; margin:0 0 8px; }
+.lunch-days p { font-size:15px; line-height:1.6; margin:0 0 4px; }
+.lunch-days span { color:#5e6677; font-size:13px; }
+.lunch-links { display:flex; align-items:center; gap:8px 20px; flex-wrap:wrap; margin-top:16px; }
+.lunch-links a,.owner-gallery-heading>a { color:#243175; font-size:14px; font-weight:700; text-underline-offset:4px; }
+.lunch-address { font-size:12px; color:#64748b; margin-top:18px; }
+.dish-photo-row { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin:24px 0 32px; }
+.dish-photo-row figure { margin:0; min-width:0; }
+.dish-photo-row img { display:block; width:100%; height:170px; object-fit:cover; border-radius:9px; background:#eeeae3; }
+.dish-photo-row figcaption { color:#5e6677; font-size:12px; line-height:1.4; padding:9px 2px; }
+.owner-gallery { max-width:1120px; margin:auto; padding:64px 24px; scroll-margin-top:90px; }
+.owner-gallery-heading { max-width:650px; margin:0 auto 32px; text-align:center; }
+.owner-gallery-heading p:not(.lunch-eyebrow) { color:#64748b; line-height:1.65; margin-bottom:16px; }
+.food-gallery-group { border-top:1px solid #ddd7cb; }
+.food-gallery-group summary { cursor:pointer; padding:22px 0; color:#243175; font-weight:700; font-size:18px; }
+.food-gallery-group summary span { float:right; font-size:13px; font-weight:400; color:#64748b; }
+.owner-gallery .dish-photo-row { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.owner-gallery .dish-photo-row img { height:210px; }
+.menu-gallery-link { display:block; text-align:center; padding:28px 16px; color:#243175; font-weight:700; }
+.menu-context { text-align:center; padding:34px 20px 24px; background:#faf8f4; }
+.menu-context h1 { font-family:'Playfair Display',serif; font-size:32px; color:#243175; margin-bottom:10px; }
+.menu-context p { color:#64748b; line-height:1.6; }
+@media(max-width:700px) { .weekly-lunch { padding:32px 16px; } .weekly-lunch-inner { grid-template-columns:1fr; } .weekly-lunch-photo img { height:210px; min-height:0; object-position:center 45%; } .weekly-lunch-copy { padding:26px 22px; } .lunch-days { gap:16px; } .lunch-days h3 { font-size:17px; } .lunch-days p { font-size:14px; } .dish-photo-row { gap:10px; } .dish-photo-row img { height:125px; } .owner-gallery .dish-photo-row { grid-template-columns:repeat(2,minmax(0,1fr)); } .owner-gallery .dish-photo-row img { height:180px; } }
+
+.lunch-links a { display:inline-flex; align-items:center; gap:5px; min-height:44px; line-height:20px; text-decoration:none; white-space:nowrap; }
+.lunch-links a span { text-decoration:underline; text-underline-offset:4px; }
+.lunch-links a svg { display:block; flex:0 0 14px; }
+
+/* Responsive lunch artwork: complete compositions, never cropped. */
+.weekly-lunch-inner { grid-template-columns:1fr; }
+.weekly-lunch-photo picture { display:block; }
+.weekly-lunch-photo img { display:block; width:100%; height:auto; min-height:0; max-height:none; object-fit:contain; }
