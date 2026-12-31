@@ -119,7 +119,7 @@ function getGalleryCaption(photo: GalleryPhoto) {
 export default async function GalleryPage() {
   const content = await getSiteContent();
   const lifePhotos = (content.lifeAtHubPhotos?.length ? content.lifeAtHubPhotos : fallbackGalleryPhotos) as GalleryPhoto[];
-  const galleryPhotos: GalleryPhoto[] = [...ownerPhotos.filter(p => [16, 18, 19].includes(p.n)).map(p => ({ id: "owner-"+p.n, title: p.title, imageUrl: p.src, imageAspect: p.n === 16 ? "portrait" : "landscape" })), ...lifePhotos];
+  const galleryPhotos: GalleryPhoto[] = [...ownerPhotos.filter(p => [16, 18, 19, 32].includes(p.n)).map(p => ({ id: "owner-"+p.n, title: p.title, imageUrl: p.src, imageAspect: p.n === 16 ? "portrait" : "landscape" })), ...lifePhotos];
 
   return (
     <>

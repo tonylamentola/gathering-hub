@@ -437,7 +437,7 @@ export default function CateringMenuPage() {
             <span className="ornament">— ✦ —</span>
             <p className="sub">Priced per person · served buffet style<br />Coffee, hot tea &amp; water always included</p>
           </div>
-          <FoodPhotos ids={[17,9,26]} />
+          <FoodPhotos ids={[17,9,26,10,30,33]} />
           <div className="menu-group">
             {[
               { name: "Baked Potato Bar", price: "$14", desc: "Large baked russet potatoes with chili, cheese, sour cream, steamed broccoli, butter, bacon pieces and dessert." },
@@ -460,7 +460,7 @@ export default function CateringMenuPage() {
           </div>
           {[
             { label: "Soup Options", text: "Loaded Baked Potato · Chicken Noodle · Cheeseburger · Chicken Tortilla · Cheesy Broccoli & Ham · Chili · White Chicken Chili. Served with crackers, tortilla chips or cornbread." },
-            { label: "Salad Options", text: "Chef (ham or turkey) · Beef or Chicken Taco · Spinach Chicken with Fruit · Chicken Caesar · Vegetable only. All salads include a variety of vegetables, croutons or tortilla chips, and choice of two dressings." },
+            { label: "Salad Options", text: "Chef (ham or turkey) · Beef or Chicken Taco · Spinach Chicken with Fruit · Chicken Caesar · Oriental Chicken Salad · Vegetable only. All salads include a variety of vegetables, croutons or tortilla chips, and choice of two dressings." },
             { label: "Meat Entrée Options", text: "Meatballs (beef gravy, mushroom or BBQ sauce) · Sliced Ham · Boneless Skinless Chicken Breast w/ Chicken Cheese Sauce · BBQ Pork · Vegetable Lasagna" },
             { label: "Side Options", text: "Mac & Cheese · Steamed Mixed Vegetables · Potato Salad · Corn · Baked Potatoes · Green Beans · Garlic Parmesan Redskin Potatoes · Baked Beans · Macaroni Salad (Tuna) · Italian Pasta Salad · Carrots" },
             { label: "Dessert Options", text: "Cookies: Chocolate Chip · Oatmeal Cranberry w/ White Chocolate Chip · Oatmeal Raisin · Peanut Butter. Brownies: With or without frosting. Cookie & brownie assortment allows three options." },
@@ -488,7 +488,7 @@ export default function CateringMenuPage() {
             <span className="ornament">— ✦ —</span>
             <p className="sub">Priced per person · served buffet style<br />Minimum 15 people</p>
           </div>
-          <FoodPhotos ids={[29,4,22]} />
+          <FoodPhotos ids={[29,31,4,22]} />
           <div className="menu-group">
             <div className="group-title">By the Slice</div>
             {[
@@ -596,7 +596,7 @@ export default function CateringMenuPage() {
             <h2>Food Highlights</h2>
             <p className="intro">More food and desserts from The Gathering Hub kitchen.</p>
             <div className="food-highlight-grid">
-              {foodHighlights.filter(item => !/raspberry cheesecake/i.test(item.name)).map((item) => (
+              {foodHighlights.map(item => ({ ...item, name: item.name === "Asian Zing Salad" ? "Oriental Chicken Salad" : item.name })).filter(item => !/raspberry cheesecake/i.test(item.name)).map((item) => (
                 <article key={item.id} className="food-highlight-card">
                   {item.imageUrl && <img src={item.imageUrl} alt={item.name} />}
                   <div className="food-highlight-copy">

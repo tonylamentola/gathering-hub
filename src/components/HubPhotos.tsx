@@ -57,14 +57,14 @@ export const ownerPhotos = [
   },
   {
     "n": 9,
-    "title": "Pasta with red sauce",
+    "title": "Sausage Mostaccoli",
     "src": "/images/owner-food/9.webp",
     "width": 920,
     "height": 1200
   },
   {
     "n": 10,
-    "title": "Creamy pasta",
+    "title": "Chicken Carbonara",
     "src": "/images/owner-food/10.webp",
     "width": 910,
     "height": 1230
@@ -197,6 +197,12 @@ export const ownerPhotos = [
   }
 ];
 ownerPhotos.push({ n:29, title:"Raspberry cheesecake", src:"/uploads/1775364755624-17c88k7fp79.jpeg", width:1230, height:1230 });
+ownerPhotos.push(
+ {n:30,title:"Lasagna",src:"/images/owner-food/30.webp",width:1047,height:1280},
+ {n:31,title:"Cheesecake bites",src:"/images/owner-food/31.webp",width:1170,height:1118},
+ {n:32,title:"Birthday party décor",src:"/images/owner-food/32.webp",width:1120,height:915},
+ {n:33,title:"Caesar salad",src:"/images/owner-food/33.webp",width:960,height:1280}
+);
 export function FoodPhotos({ ids }: { ids: number[] }) {
   return <div className="dish-photo-row">{ids.map(id => { const photo=ownerPhotos.find(p=>p.n===id)!; return <figure key={id}><a href={photo.src} target="_blank" rel="noopener noreferrer" aria-label={"View full photo: " + photo.title}><img src={photo.src} alt={photo.title} width={photo.width} height={photo.height} loading="lazy" /></a><figcaption>{photo.title}</figcaption></figure>; })}</div>;
 }
@@ -204,5 +210,5 @@ export function WeeklyLunch() {
  return <section className="weekly-lunch" id="weekly-lunch" aria-labelledby="weekly-lunch-title"><div className="weekly-lunch-inner"><div className="weekly-lunch-photo"><img src="/images/lunch/lunch-landscape.webp" alt="Lunch illustration featuring salad, soup, a loaded baked potato, cheesecake, a cookie and a brownie" width="1672" height="941" loading="lazy" /></div><div className="weekly-lunch-copy"><p className="lunch-eyebrow">YOUR WEEKLY LUNCH PLANS</p><h2 id="weekly-lunch-title">Join Us for Lunch</h2><p className="lunch-hours">Every Monday &amp; Thursday · 11 AM–2 PM</p><p className="lunch-service">Dine in or take out</p><div className="lunch-days"><div><h3>Monday</h3><p>Build your own salad &amp; soup</p><span>Cheesecake by the slice</span></div><div><h3>Thursday</h3><p>Build your own Hub Spud</p><span>Cookie / brownie</span></div></div><div className="lunch-links"><a href="tel:9894002175"><span>Call with questions</span></a><a href="https://maps.google.com/?q=121+S+Pine+River+St,+Ithaca,+MI+48847" target="_blank" rel="noopener noreferrer"><span>Get directions</span><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M4 12 12 4M4 4h8v8" /></svg></a></div><p className="lunch-address">121 S Pine River Street · Ithaca, MI</p></div></div></section>;
 }
 export function OwnerPhotoGallery() {
- return <section className="owner-gallery" id="food-gallery"><div className="owner-gallery-heading"><p className="lunch-eyebrow">FROM OUR KITCHEN</p><h2>Food Worth Gathering For</h2><p>Explore food and dessert photos from The Gathering Hub. Tap a photo for a closer look.</p><a href="/menu">Browse the catering menu →</a></div>{[{title:"Breakfast",ids:[6,5,8,7]},{title:"Lunch, dinner & sides",ids:[17,2,3,9,10,12,14,13,21,25,26,27,28,24,11,20]},{title:"Appetizers & desserts",ids:[15,23,4,22]}].map(group=><details className="food-gallery-group" key={group.title} open={group.title==="Breakfast"}><summary>{group.title}<span>{group.ids.length} photos</span></summary><FoodPhotos ids={group.ids}/></details>)}</section>;
+ return <section className="owner-gallery" id="food-gallery"><div className="owner-gallery-heading"><p className="lunch-eyebrow">FROM OUR KITCHEN</p><h2>Food Worth Gathering For</h2><p>Explore food and dessert photos from The Gathering Hub. Tap a photo for a closer look.</p><a href="/menu">Browse the catering menu →</a></div>{[{title:"Breakfast",ids:[6,5,8,7]},{title:"Lunch, dinner & sides",ids:[17,2,3,9,10,30,33,12,14,13,21,25,26,27,28,24,11,20]},{title:"Appetizers & desserts",ids:[15,23,31,4,22]}].map(group=><details className="food-gallery-group" key={group.title} open={group.title==="Breakfast"}><summary>{group.title}<span>{group.ids.length} photos</span></summary><FoodPhotos ids={group.ids}/></details>)}</section>;
 }
